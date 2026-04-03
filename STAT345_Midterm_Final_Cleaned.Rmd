@@ -1,0 +1,184 @@
+---
+title: "STAT 345 Midterm Project"
+output: html_document
+date: "March 31, 2026"
+---
+
+## Introduction
+
+This project looks at Milwaukee Bucks shot locations from the 2023 and 2024 seasons. The goal is to compare where shots were taken, how often they were made, and what those patterns suggest about the team’s offensive shot selection.
+
+## Part 1: Shot Location Graphics
+
+The following graph show Milwaukee Bucks shot locations for the 2023 and 2024 seasons using the same plotting style for easier comparison across years.
+
+### Milwaukee Bucks Shot Chart (2023)
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyverse)
+
+bucks_2023 <- read_csv("bucks2023.csv")
+
+ggplot(bucks_2023, aes(x = locationX, y = locationY)) +
+  geom_point(aes(color = factor(isShotMade)), alpha = 0.5) +
+  scale_color_manual(
+    values = c("#EEE1C6", "#00471B"),
+    labels = c("Missed", "Made")
+  ) +
+  labs(
+    title = "Milwaukee Bucks Shot Chart (2023)",
+    x = "Court X",
+    y = "Court Y",
+    color = "Shot Result"
+  ) +
+  coord_fixed() +
+  theme_minimal()
+```
+
+### Milwaukee Bucks Shot Chart (2024)
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyverse)
+
+bucks_2024 <- read_csv("bucks2024.csv")
+
+ggplot(bucks_2024, aes(x = locationX, y = locationY)) +
+  geom_point(aes(color = factor(isShotMade)), alpha = 0.5) +
+  scale_color_manual(
+    values = c("#EEE1C6", "#00471B"),
+    labels = c("Missed", "Made")
+  ) +
+  labs(
+    title = "Milwaukee Bucks Shot Chart (2024)",
+    x = "Court X",
+    y = "Court Y",
+    color = "Shot Result"
+  ) +
+  coord_fixed() +
+  theme_minimal()
+```
+
+## Part 2: Front-Office Report
+
+### Key Findings
+
+- Most Bucks shots are taken either near the basket or from farther out on the floor.
+- There are fewer shots from mid-range areas compared to other parts of the court.
+- The team appears to rely heavily on efficient shot selection rather than evenly distributing shots across the floor.
+- Made shots are more concentrated closer to the basket than missed shots.
+- The 2023 and 2024 shot charts suggest a similar overall offensive approach across both seasons.
+
+### Detailed Explanation
+
+#### Shot Distribution
+Both charts show that a large number of shots are taken in the areas closest to the basket, along with a noticeable amount of shooting from the perimeter. This suggests the Bucks are prioritizing shot locations that are generally seen as more valuable in modern basketball.
+
+#### Mid-Range Attempts
+There are fewer shots taken from the mid-range area compared to shots near the rim or farther outside. This likely reflects an effort to avoid lower-efficiency shots and focus on better scoring opportunities.
+
+#### Shot Success
+Made shots appear more concentrated close to the basket, which is expected because shots near the rim are usually easier to convert. Missed shots are spread out more across the court, especially in longer-range areas.
+
+#### Comparison Across Seasons
+Even though there may be some small differences between 2023 and 2024, the overall shot patterns look similar. In both seasons, the Bucks appear to emphasize efficient scoring areas rather than relying heavily on mid-range shots.
+
+#### Overall Offensive Style
+Taken together, the visuals suggest that the Bucks use a modern offensive style that values shot efficiency. The team seems to focus on getting attempts near the basket and from high-value scoring areas instead of spreading attempts evenly across every part of the court.
+
+## Part 3: Clean, Reproducible Code
+
+The analysis code is shown below in a clean and organized format. The workflow includes importing the data, checking the variables, and creating the shot charts. Comments are included to explain the purpose of each section and justify key decisions.
+
+```{r, eval=FALSE}
+# Reproducible Data  
+# Analyze Milwaukee Bucks shot data from 2023 and 2024
+# Inputs: bucks2023.csv and bucks2024.csv
+# Outputs: Shot charts showing shot distribution and outcome
+
+# Load  library
+library(tidyverse)
+# Import Data
+bucks_2023 <- read_csv("bucks2023.csv")
+bucks_2024 <- read_csv("bucks2024.csv")
+
+
+# Variables
+head(bucks_2023)
+colnames(bucks_2023)
+
+head(bucks_2024)
+colnames(bucks_2024)
+
+# 2023 Visualization
+# Colors and graph accessories
+ggplot(bucks_2023, aes(x = locationX, y = locationY)) +
+  geom_point(aes(color = factor(isShotMade)), alpha = 0.5) +
+  scale_color_manual(
+    values = c("#EEE1C6", "#00471B"),
+    labels = c("Missed", "Made")
+  ) +
+  labs(
+    title = "Milwaukee Bucks Shot Chart (2023)",
+    x = "Court X",
+    y = "Court Y",
+    color = "Shot Result"
+  ) +
+  coord_fixed() +
+  theme_minimal()
+
+# 2024 Visualization
+# compared directly.
+ggplot(bucks_2024, aes(x = locationX, y = locationY)) +
+  geom_point(aes(color = factor(isShotMade)), alpha = 0.5) +
+  scale_color_manual(
+    values = c("#EEE1C6", "#00471B"),
+    labels = c("Missed", "Made")
+  ) +
+  labs(
+    title = "Milwaukee Bucks Shot Chart (2024)",
+    x = "Court X",
+    y = "Court Y",
+    color = "Shot Result"
+  ) +
+  coord_fixed() +
+  theme_minimal()
+
+# Results
+# The charts suggest that the Bucks concentrate many of their attempts
+# in efficient scoring areas, especially near the basket, while taking
+# fewer shots from the mid-range. Similar patterns appear in both seasons.
+```
+
+## Part 4: Above and Beyond
+
+The graphic below adds another layer of information by looking at estimated shot distance in the 2024 season. This helps show how shot success changes as attempts move farther from the basket which makes sense since the closer you get to the basket the higher the shot percentage.
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyverse)
+
+bucks_2024 <- read_csv("bucks2024.csv") %>%
+  mutate(
+    shotDistance = sqrt(locationX^2 + locationY^2)
+  )
+
+ggplot(bucks_2024, aes(x = shotDistance, fill = factor(isShotMade))) +
+  geom_histogram(position = "identity", alpha = 0.6, bins = 30) +
+  scale_fill_manual(
+    values = c("#EEE1C6", "#00471B"),
+    labels = c("Missed", "Made")
+  ) +
+  labs(
+    title = "Milwaukee Bucks Shot Distance Distribution (2024)",
+    subtitle = "Estimated distance of made and missed shots",
+    x = "Estimated Shot Distance",
+    y = "Number of Shots",
+    fill = "Shot Result"
+  ) +
+  theme_minimal()
+```
+
+### Brief Description
+
+This additional graphic uses estimated shot distance as an extra variable to give more context to the 2024 season. It shows how made and missed shots are distributed across different shot lengths, which helps reinforce the idea that shot difficulty generally increases as distance from the basket increases.
+
+Chatgpt contribution. I used chatgpt for help scaling and rescaling the graphs as well as flipping the axis. I also used it to clean up code that wasn't needed or when errors occured such as when making the graphs. I learned that you can put code into ```r{example} for it to show and not show in RMarkdown.`Used for finding colors #'s that fit the bucks.
